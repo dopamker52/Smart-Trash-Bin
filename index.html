@@ -1,0 +1,215 @@
+
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Smart Trash Bin</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: #eaf5ff;
+  margin: 0;
+  padding: 25px;
+  text-align: center;
+  color: #23445c;
+}
+
+.container {
+  max-width: 600px;
+  margin: auto;
+  background: white;
+  padding: 30px 20px;
+  border-radius: 20px;
+  box-shadow: 0 5px 20px #00000015;
+}
+
+h1 {
+  color: #2674a5;
+  margin-bottom: 5px;
+}
+
+.subtitle {
+  color: #718596;
+}
+
+.trash {
+  width: 150px;
+  height: 180px;
+  background: #2ecc71;
+  margin: 35px auto 20px;
+  border-radius: 15px 15px 30px 30px;
+  border-top: 15px solid #218c50;
+  position: relative;
+  transition: 0.4s;
+}
+
+.trash::after {
+  content: "♻";
+  color: white;
+  font-size: 65px;
+  position: absolute;
+  top: 40px;
+  left: 43px;
+}
+
+#status {
+  font-size: 23px;
+  font-weight: bold;
+  margin: 20px;
+}
+
+.buttons {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+button {
+  padding: 13px 18px;
+  border: none;
+  border-radius: 10px;
+  color: white;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+button:hover {
+  opacity: 0.8;
+}
+
+.green {
+  background: #27ae60;
+}
+
+.yellow {
+  background: #e5ae18;
+}
+
+.red {
+  background: #e74c3c;
+}
+
+.reset {
+  background: #64748b;
+  margin-top: 15px;
+}
+
+.info {
+  background: #f0f7fc;
+  padding: 15px;
+  border-radius: 12px;
+  margin-top: 25px;
+  text-align: left;
+}
+
+footer {
+  margin-top: 25px;
+  color: #8295a5;
+  font-size: 13px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+  <h1>🗑️ Smart Trash Bin</h1>
+
+  <p class="subtitle">
+    เว็บไซต์จำลองถังขยะเปลี่ยนสี
+  </p>
+
+  <div class="trash" id="trash"></div>
+
+  <p id="status">🟢 สถานะ: ขยะน้อย</p>
+
+  <h3>เลือกสถานะของถังขยะ</h3>
+
+  <div class="buttons">
+
+    <button class="green"
+      onclick="changeColor('green')">
+      🟢 ขยะน้อย
+    </button>
+
+    <button class="yellow"
+      onclick="changeColor('yellow')">
+      🟡 ขยะปานกลาง
+    </button>
+
+    <button class="red"
+      onclick="changeColor('red')">
+      🔴 ขยะเต็ม
+    </button>
+
+  </div>
+
+  <button class="reset" onclick="resetBin()">
+    ↻ รีเซ็ตสถานะ
+  </button>
+
+  <div class="info">
+
+    <h3>📌 วิธีใช้งาน</h3>
+
+    <p>🟢 สีเขียว = ขยะยังมีพื้นที่เหลือ</p>
+
+    <p>🟡 สีเหลือง = ขยะเริ่มเต็ม</p>
+
+    <p>🔴 สีแดง = ขยะเต็มแล้ว</p>
+
+  </div>
+
+  <footer>
+    Smart Trash Bin Project | โครงงานเว็บไซต์
+  </footer>
+
+</div>
+
+<script>
+
+function changeColor(color) {
+
+  const trash = document.getElementById("trash");
+  const status = document.getElementById("status");
+
+  trash.style.background = color;
+
+  if (color === "green") {
+
+    trash.style.borderTopColor = "#218c50";
+    status.innerHTML = "🟢 สถานะ: ขยะน้อย";
+
+  } else if (color === "yellow") {
+
+    trash.style.borderTopColor = "#a77b0c";
+    status.innerHTML = "🟡 สถานะ: ขยะปานกลาง";
+
+  } else if (color === "red") {
+
+    trash.style.borderTopColor = "#a93226";
+    status.innerHTML = "🔴 สถานะ: ขยะเต็ม";
+
+  }
+
+}
+
+function resetBin() {
+
+  changeColor("green");
+
+}
+
+</script>
+
+</body>
+</html>
